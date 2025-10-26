@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Examen - Máquinas de Soldar</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;max-width:980px;margin:24px auto;padding:20px;color:#111}
+    h1,h2{color:#0b5394}
+    .card{border:1px solid #e1e8ef;padding:16px;border-radius:8px;margin-bottom:14px;box-shadow:0 6px 18px rgba(8,35,63,0.03)}
+    .q{margin:10px 0}
+    label{display:block;margin:6px 0}
+    textarea,input[type=text],input[type=number],select{width:100%;padding:8px;border-radius:6px;border:1px solid #cbd5e1}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    button{background:#0b5394;color:white;padding:10px 14px;border-radius:8px;border:0;font-weight:600}
+    .small{font-size:0.9rem;color:#555}
+    .result{padding:12px;margin-top:12px;border-radius:8px}
+    .correct{background:#e6ffef;border:1px solid #14a76c;color:#06492b}
+    .wrong{background:#fff3f3;border:1px solid #e04b4b;color:#7a1d1d}
+    .hidden{display:none}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:6px;border:1px solid #eee}
+    .toggle{margin-bottom:12px}
+  </style>
+</head>
+<body>
+  <h1>Examen Interactivo — Ejercitarío de Máquinas de Soldar</h1>
+  <p class="small">Esta página incluye todas las preguntas del documento original: opción múltiple, verdadero/falso, cálculos, desarrollo y aplicaciones. Usa el <strong>modo práctica</strong> para ver respuestas después de enviar.</p>
+
+  <div class="card">
+    <label class="toggle"><input type="checkbox" id="practiceMode"> Modo práctica (mostrar respuestas y explicaciones al terminar)</label>
+    <label class="toggle"><input type="checkbox" id="showScoreDetails" checked> Mostrar detalle de corrección</label>
+  </div>
+
+  <!-- OPCIÓN MÚLTIPLE -->
+  <div class="card">
+    <h2>Preguntas de opción múltiple</h2>
+    <div id="mcq">
+      <div class="q">
+        <strong>1.</strong> En soldadura TIG, el electrodo de tungsteno:
+        <label><input type="radio" name="q1" value="a"> a) Se consume como en SMAW.</label>
+        <label><input type="radio" name="q1" value="b"> b) Es no consumible y solo genera el arco.</label>
+        <label><input type="radio" name="q1" value="c"> c) Se protege únicamente con escoria.</label>
+        <label><input type="radio" name="q1" value="d"> d) Se reemplaza por varilla de acero inoxidable.</label>
+      </div>
+
+      <div class="q">
+        <strong>2.</strong> ¿Cuál es el gas más utilizado en soldadura MIG de acero al carbono?
+        <label><input type="radio" name="q2" value="a"> a) Argón puro.</label>
+        <label><input type="radio" name="q2" value="b"> b) CO₂ o mezclas Ar + CO₂.</label>
+        <label><input type="radio" name="q2" value="c"> c) Helio.</label>
+        <label><input type="radio" name="q2" value="d"> d) Nitrógeno.</label>
+      </div>
+
+      <div class="q">
+        <strong>3.</strong> El electrodo E6013 se caracteriza por:
+        <label><input type="radio" name="q3" value="a"> a) Alta penetración y rápido enfriamiento.</label>
+        <label><input type="radio" name="q3" value="b"> b) Uso común en aceros al carbono y buena apariencia del cordón.</label>
+        <label><input type="radio" name="q3" value="c"> c) Estar diseñado solo para aluminio.</label>
+        <label><input type="radio" name="q3" value="d"> d) Requerir exclusivamente corriente alterna.</label>
+      </div>
+
+      <div class="q">
+        <strong>4.</strong> El proceso FCAW autoprotegido tiene como ventaja principal:
+        <label><input type="radio" name="q4" value="a"> a) No necesita ningún tipo de gas externo.</label>
+        <label><input type="radio" name="q4" value="b"> b) No genera escoria.</label>
+        <label><input type="radio" name="q4" value="c"> c) Se usa solo en aluminio.</label>
+        <label><input type="radio" name="q4" value="d"> d) Requiere menor aporte térmico que TIG.</label>
+      </div>
+
+      <div class="q">
+        <strong>5.</strong> ¿Cuál de los siguientes procesos es más adecuado para soldar aluminio de 2 mm de espesor con alta calidad?
+        <label><input type="radio" name="q5" value="a"> a) SMAW (Electrodo revestido).</label>
+        <label><input type="radio" name="q5" value="b"> b) MIG con CO₂ puro.</label>
+        <label><input type="radio" name="q5" value="c"> c) TIG con argón.</label>
+        <label><input type="radio" name="q5" value="d"> d) FCAW autoprotegido.</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLICACIONES / DESARROLLO -->
+  <div class="card">
+    <h2>Desarrollo / Explicaciones</h2>
+    <p class="small">Completa brevemente cada explicación (estas respuestas no se corrigen automáticamente).</p>
+    <div class="q">
+      <strong>1.</strong> Explica el principio de funcionamiento de:
+      <label>a) Electrodo revestido (SMAW)</label>
+      <textarea id="dev1a" rows="3"></textarea>
+      <label>b) TIG (GTAW)</label>
+      <textarea id="dev1b" rows="3"></textarea>
+      <label>c) MIG/MAG (GMAW)</label>
+      <textarea id="dev1c" rows="3"></textarea>
+      <label>d) Alambre tubular (FCAW)</label>
+      <textarea id="dev1d" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <strong>2.</strong> Completa una tabla comparativa (puedes escribir brevemente cada fila):
+      <label>Tipo de corriente más utilizada (CA/CC, polaridad)</label>
+      <textarea id="tabla_corriente" rows="2"></textarea>
+      <label>Material de aporte</label>
+      <textarea id="tabla_material" rows="2"></textarea>
+      <label>Protección (gas/escoria)</label>
+      <textarea id="tabla_proteccion" rows="2"></textarea>
+      <label>Usos típicos</label>
+      <textarea id="tabla_usos" rows="2"></textarea>
+      <label>Ventaja principal</label>
+      <textarea id="tabla_ventaja" rows="2"></textarea>
+    </div>
+  </div>
+
+  <!-- VERDADERO/FALSO -->
+  <div class="card">
+    <h2>Verdadero / Falso</h2>
+    <div class="q">
+      <label><input type="radio" name="tf1" value="v"> (V) El electrodo E6010 es celulósico y se usa en tuberías.</label>
+      <label><input type="radio" name="tf1" value="f"> (F) El electrodo E6010 es celulósico y se usa en tuberías.</label>
+    </div>
+    <div class="q">
+      <label><input type="radio" name="tf2" value="v"> (V) En soldadura TIG, el tungsteno se consume igual que un electrodo SMAW.</label>
+      <label><input type="radio" name="tf2" value="f"> (F) En soldadura TIG, el tungsteno se consume igual que un electrodo SMAW.</label>
+    </div>
+    <div class="q">
+      <label><input type="radio" name="tf3" value="v"> (V) El proceso FCAW puede trabajarse sin gas externo (autoprotegido).</label>
+      <label><input type="radio" name="tf3" value="f"> (F) El proceso FCAW puede trabajarse sin gas externo (autoprotegido).</label>
+    </div>
+    <div class="q">
+      <label><input type="radio" name="tf4" value="v"> (V) El MIG con mezcla Ar/CO₂ da menos salpicaduras que con CO₂ puro.</label>
+      <label><input type="radio" name="tf4" value="f"> (F) El MIG con mezcla Ar/CO₂ da menos salpicaduras que con CO₂ puro.</label>
+    </div>
+  </div>
+
+  <!-- CÁLCULOS -->
+  <div class="card">
+    <h2>Cálculos</h2>
+    <p class="small">Al pulsar <em>Calcular y corregir</em> se evaluarán automáticamente los enunciados numéricos.</p>
+
+    <div class="q">
+      <strong>1.</strong> Una unión con electrodo E7018 Ø4,0 mm requiere una corriente de 140–180 A. ¿Qué rango elegirías para una chapa de 10 mm? Justifica.
+      <textarea id="calc1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <strong>2.</strong> En MIG se usan estos parámetros:
+      <div class="row">
+        <div class="col"><label>Voltaje (V)</label><input type="number" id="mig_v" value="22"></div>
+        <div class="col"><label>Corriente (A)</label><input type="number" id="mig_i" value="180"></div>
+        <div class="col"><label>Velocidad (cm/min)</label><input type="number" id="mig_s" value="25"></div>
+      </div>
+      <p class="small">Calcula el aporte térmico Q (kJ/cm). Fórmula usada: Q (kJ/cm) = (V * I * 60) / (1000 * velocidad [cm/min])</p>
+      <div class="row">
+        <div class="col"><label>Resultado (kJ/cm)</label><input type="number" id="mig_q" step="0.01"></div>
+        <div class="col"><button type="button" onclick="calcMIG()">Calcular</button></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <strong>3.</strong> En TIG se emplea argón con un caudal de 12 L/min durante 8 minutos de soldadura. ¿Cuánto gas se consume en total? (L)
+      <div class="row"><div class="col"><input type="number" id="tig_flow" value="12"></div><div class="col"><input type="number" id="tig_time" value="8"></div></div>
+      <div class="row"><div class="col"><label>Consumo total (L)</label><input type="number" id="tig_total"></div><div class="col"><button type="button" onclick="calcTIG()">Calcular</button></div></div>
+    </div>
+
+    <div class="q">
+      <strong>4.</strong> En FCAW autoprotegido se trabaja a:
+      <div class="row">
+        <div class="col"><label>Voltaje (V)</label><input type="number" id="fcaw_v" value="26"></div>
+        <div class="col"><label>Corriente (A)</label><input type="number" id="fcaw_i" value="230"></div>
+        <div class="col"><label>Velocidad (cm/min)</label><input type="number" id="fcaw_s" value="30"></div>
+      </div>
+      <p class="small">Calcula el aporte térmico Q (kJ/cm) usando la misma fórmula que en MIG.</p>
+      <div class="row"><div class="col"><label>Resultado (kJ/cm)</label><input type="number" id="fcaw_q" step="0.01"></div><div class="col"><button type="button" onclick="calcFCAW()">Calcular</button></div></div>
+    </div>
+
+    <div class="q">
+      <strong>5.</strong> Una máquina tiene ciclo de trabajo del 40% a 250 A.
+      <label>¿Cuántos minutos puede soldar sin descanso en un ciclo de 10 minutos?</label>
+      <textarea id="duty1" rows="2"></textarea>
+      <label>Si se reduce la corriente a 200 A, ¿cómo cambia el ciclo de trabajo? (razona sin cálculo exacto)</label>
+      <textarea id="duty2" rows="2"></textarea>
+    </div>
+
+  </div>
+
+  <!-- APLICACIONES PRÁCTICAS -->
+  <div class="card">
+    <h2>Aplicaciones prácticas</h2>
+    <div class="q">
+      <label>1. ¿Qué proceso usarías en los siguientes casos? Explica por qué:</label>
+      <textarea id="app1" rows="3" placeholder="Reparación de una reja en campo abierto"></textarea>
+      <textarea id="app2" rows="3" placeholder="Construcción de una caldera de acero inoxidable de 3 mm"></textarea>
+      <textarea id="app3" rows="3" placeholder="Fabricación de un tanque de aluminio de alta calidad"></textarea>
+      <textarea id="app4" rows="3" placeholder="Unión de vigas estructurales en taller"></textarea>
+      <textarea id="app5" rows="3" placeholder="Reparación de maquinaria agrícola en el campo (sin acceso a gas)"></textarea>
+    </div>
+
+    <div class="q">
+      <label>2. Enumera al menos 3 posibles causas de porosidad en MIG:</label>
+      <textarea id="app_porosity" rows="2"></textarea>
+    </div>
+
+    <div class="q">
+      <label>3. Inclusions de escoria en SMAW — recomendaciones:</label>
+      <textarea id="app_escoria" rows="2"></textarea>
+    </div>
+
+    <div class="q">
+      <label>4. ¿Por qué se sigue prefiriendo TIG en industrias críticas? (2 razones)</label>
+      <textarea id="app_tig_reasons" rows="2"></textarea>
+    </div>
+
+    <div class="q">
+      <label>5. Ventajas y desventajas: MIG vs FCAW para producción de alta velocidad</label>
+      <textarea id="app_mig_fcaw" rows="3"></textarea>
+    </div>
+  </div>
+
+  <!-- RAZONAMIENTO -->
+  <div class="card">
+    <h2>Ejercicios de razonamiento</h2>
+    <div class="q"><label>1. ¿Por qué el exceso de aporte térmico puede producir deformaciones o pérdida de propiedades mecánicas?</label><textarea id="raz1" rows="2"></textarea></div>
+    <div class="q"><label>2. ¿Qué ocurriría si en TIG se utiliza CO₂ en vez de argón?</label><textarea id="raz2" rows="2"></textarea></div>
+    <div class="q"><label>3. Operario con E6013 y penetración insuficiente — ajustes recomendados:</label><textarea id="raz3" rows="2"></textarea></div>
+    <div class="q"><label>4. Corrientes de aire en taller con MIG — problemas y correcciones:</label><textarea id="raz4" rows="2"></textarea></div>
+    <div class="q"><label>5. FCAW autoprotegido: ventajas frente a SMAW en campo y limitaciones:</label><textarea id="raz5" rows="2"></textarea></div>
+    <div class="q"><label>6. ¿Por qué se recomienda E7018 en estructuras críticas?</label><textarea id="raz6" rows="2"></textarea></div>
+    <div class="q"><label>7. Riesgos de seguridad que diferencian TIG de SMAW (UV / riesgo eléctrico / gases):</label><textarea id="raz7" rows="3"></textarea></div>
+  </div>
+
+  <div style="text-align:center;margin:18px 0">
+    <button id="submitBtn" onclick="gradeAll()">Calcular y corregir</button>
+  </div>
+
+  <div id="results" class="hidden"></div>
+
+  <script>
+    // respuestas correctas (según el PDF)
+    const answers = { q1:'b', q2:'b', q3:'b', q4:'a', q5:'c', tf1:'v', tf2:'f', tf3:'v', tf4:'v' };
+
+    function calcMIG(){
+      const V = Number(document.getElementById('mig_v').value);
+      const I = Number(document.getElementById('mig_i').value);
+      const S = Number(document.getElementById('mig_s').value);
+      if(!V||!I||!S){alert('Ingresa V, I y velocidad');return}
+      const Q = (V*I*60)/(1000*S);
+      document.getElementById('mig_q').value = Q.toFixed(3);
+    }
+    function calcTIG(){
+      const flow = Number(document.getElementById('tig_flow').value);
+      const time = Number(document.getElementById('tig_time').value);
+      document.getElementById('tig_total').value = (flow*time).toFixed(2);
+    }
+    function calcFCAW(){
+      const V = Number(document.getElementById('fcaw_v').value);
+      const I = Number(document.getElementById('fcaw_i').value);
+      const S = Number(document.getElementById('fcaw_s').value);
+      if(!V||!I||!S){alert('Ingresa V, I y velocidad');return}
+      const Q = (V*I*60)/(1000*S);
+      document.getElementById('fcaw_q').value = Q.toFixed(3);
+    }
+
+    function gradeAll(){
+      const practice = document.getElementById('practiceMode').checked;
+      const showDetails = document.getElementById('showScoreDetails').checked;
+      let total = 0, correct = 0, details = [];
+
+      // MCQs
+      for(let i=1;i<=5;i++){
+        total++;
+        const name = 'q'+i;
+        const sel = document.querySelector('input[name="'+name+'"]:checked');
+        const val = sel?sel.value:null;
+        const ok = val===answers[name];
+        if(ok) correct++;
+        if(showDetails) details.push({item:name, type:'mcq', selected:val, ok:ok, correct:answers[name]});
+      }
+
+      // TF
+      for(let i=1;i<=4;i++){
+        total++;
+        const name = 'tf'+i;
+        const sel = document.querySelector('input[name="'+name+'"]:checked');
+        const val = sel?sel.value:null;
+        const ok = val===answers[name];
+        if(ok) correct++;
+        if(showDetails) details.push({item:name, type:'tf', selected:val, ok:ok, correct:answers[name]});
+      }
+
+      // Cálculos automáticos: comparar con resultados calculados internamente
+      // MIG Q
+      total++;
+      const migQUser = Number(document.getElementById('mig_q').value)||null;
+      const migV = Number(document.getElementById('mig_v').value);
+      const migI = Number(document.getElementById('mig_i').value);
+      const migS = Number(document.getElementById('mig_s').value);
+      const migQcalc = (migV*migI*60)/(1000*migS);
+      const migOk = migQUser && Math.abs(migQUser - migQcalc) <= Math.max(0.05, 0.02*migQcalc);
+      if(migOk) correct++;
+      if(showDetails) details.push({item:'mig_q', type:'calc', entered:migQUser, correct:migQcalc.toFixed(3), ok:migOk});
+
+      // TIG gas
+      total++;
+      const tigTotalUser = Number(document.getElementById('tig_total').value)||null;
+      const tigFlow = Number(document.getElementById('tig_flow').value);
+      const tigTime = Number(document.getElementById('tig_time').value);
+      const tigCalc = tigFlow * tigTime;
+      const tigOk = tigTotalUser && Math.abs(tigTotalUser - tigCalc) <= 0.5;
+      if(tigOk) correct++;
+      if(showDetails) details.push({item:'tig_total', type:'calc', entered:tigTotalUser, correct:tigCalc, ok:tigOk});
+
+      // FCAW Q
+      total++;
+      const fcawQUser = Number(document.getElementById('fcaw_q').value)||null;
+      const fcawV = Number(document.getElementById('fcaw_v').value);
+      const fcawI = Number(document.getElementById('fcaw_i').value);
+      const fcawS = Number(document.getElementById('fcaw_s').value);
+      const fcawCalc = (fcawV*fcawI*60)/(1000*fcawS);
+      const fcawOk = fcawQUser && Math.abs(fcawQUser - fcawCalc) <= Math.max(0.05, 0.02*fcawCalc);
+      if(fcawOk) correct++;
+      if(showDetails) details.push({item:'fcaw_q', type:'calc', entered:fcawQUser, correct:fcawCalc.toFixed(3), ok:fcawOk});
+
+      // Duty cycle question 5a: auto-evaluate simple expected answer (40% of 10 min = 4 min)
+      total++;
+      const duty1User = (document.getElementById('duty1').value || '').trim();
+      const duty1Ok = /4\s*(min|mins|m|minutos)?/i.test(duty1User);
+      if(duty1Ok) correct++;
+      if(showDetails) details.push({item:'duty1', type:'text', entered:duty1User, ok:duty1Ok, correct:'4 minutos en 10 min'});
+
+      // Duty 5b: subjective -- don't auto-grade but check presence
+      total++;
+      const duty2User = (document.getElementById('duty2').value || '').trim();
+      const duty2Ok = duty2User.length>10; // basic presence check
+      if(duty2Ok) correct++;
+      if(showDetails) details.push({item:'duty2', type:'text', entered:duty2User, ok:duty2Ok});
+
+      // Score
+      const scorePercent = Math.round((correct/total)*100);
+
+      // Build result view
+      const resDiv = document.getElementById('results');
+      resDiv.classList.remove('hidden');
+      resDiv.innerHTML = '';
+      const summary = document.createElement('div');
+      summary.className = 'card';
+      summary.innerHTML = `<h2>Resultado</h2><p><strong>Puntaje:</strong> ${correct} de ${total} — ${scorePercent}%</p>`;
+      resDiv.appendChild(summary);
+
+      if(showDetails){
+        const det = document.createElement('div');
+        det.className = 'card';
+        det.innerHTML = '<h3>Detalle de corrección</h3>';
+        details.forEach(d=>{
+          const p = document.createElement('div');
+          p.style.margin='6px 0';
+          if(d.type==='mcq' || d.type==='tf'){
+            p.innerHTML = `<strong>${d.item.toUpperCase()}</strong>: seleccionado = <em>${d.selected||'—'}</em> — ${d.ok?'<span style="color:green">Correcto</span>':'<span style="color:red">Incorrecto</span>'} ${practice?(' — respuesta correcta: '+d.correct):''}`;
+          } else if(d.type==='calc'){
+            p.innerHTML = `<strong>${d.item}</strong>: ingresado = <em>${d.entered||'—'}</em> — ${d.ok?'<span style="color:green">Correcto</span>':'<span style="color:red">Incorrecto</span>'} ${practice?(' — valor esperado: '+d.correct):''}`;
+          } else {
+            p.innerHTML = `<strong>${d.item}</strong>: ${d.entered||'—'} — ${d.ok?'<span style="color:green">Aceptable</span>':'<span style="color:orange">Revisar</span>'}`;
+            if(practice && d.correct) p.innerHTML += ` — sugerencia: ${d.correct}`;
+          }
+          det.appendChild(p);
+        });
+        resDiv.appendChild(det);
+      }
+
+      if(practice){
+        // mostrar respuestas correctas completas en sección
+        const ansCard = document.createElement('div');
+        ansCard.className = 'card';
+        ansCard.innerHTML = '<h3>Respuestas correctas (modo práctica)</h3>' +
+          `<ul><li>1: b</li><li>2: b</li><li>3: b</li><li>4: a</li><li>5: c</li>` +
+          `<li>TF1: V (E6010 es celulósico)</li><li>TF2: F</li><li>TF3: V</li><li>TF4: V</li></ul>`;
+        resDiv.appendChild(ansCard);
+
+        // mostrar cálculos realizados
+        const calcCard = document.createElement('div');
+        calcCard.className = 'card';
+        calcCard.innerHTML = '<h3>Resultados de cálculo (modo práctica)</h3>' +
+          `<p>MIG: Q = ${(migV*migI*60)/(1000*migS)} kJ/cm (con V=${migV}, I=${migI}, S=${migS} cm/min)</p>` +
+          `<p>FCAW: Q = ${(fcawV*fcawI*60)/(1000*fcawS)} kJ/cm (con V=${fcawV}, I=${fcawI}, S=${fcawS} cm/min)</p>` +
+          `<p>TIG: Consumo gas = ${tigCalc} L (caudal ${tigFlow} L/min × ${tigTime} min)</p>`;
+        resDiv.appendChild(calcCard);
+      }
+
+      // Scroll to results
+      resDiv.scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
